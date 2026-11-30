@@ -1,0 +1,27 @@
+name: Supabase keep-alive
+
+# Supabase pauses free projects after a week without activity. One read a day
+# keeps the database awake. Does nothing until SUPABASE_URL is set.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: vars.SUPABASE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read one row
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          # A small table the publishable key can read.
+          TABLE: profiles
+        run: |
+          curl --fail --silent --show-error --max-time 30 --output /dev/null \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            "$SUPABASE_URL/rest/v1/$TABLE?select=id&limit=1"

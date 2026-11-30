@@ -19,11 +19,11 @@
 
 ## Tech stack
 
-| Layer    | Tools                                    |
-| -------- | ---------------------------------------- |
-| Frontend |                                          |
-| Backend  |                                          |
-| Tooling  | ESLint, Prettier, Vitest, GitHub Actions |
+| Layer    | Tools                                                         |
+| -------- | ------------------------------------------------------------- |
+| Frontend |                                                               |
+| Backend  |                                                               |
+| Tooling  | TypeScript (strict), ESLint, Prettier, Vitest, GitHub Actions |
 
 ## Running locally
 
@@ -44,6 +44,7 @@ npm run dev
 | `npm run lint`         | ESLint                |
 | `npm run format`       | Format with Prettier  |
 | `npm run format:check` | Check formatting (CI) |
+| `npm run typecheck`    | TypeScript, no emit   |
 | `npm test`             | Run the tests         |
 
 ## License
