@@ -7,6 +7,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -14,6 +17,9 @@ updates:
     directory: /app
     schedule:
       interval: monthly
+    commit-message:
+      prefix: chore
+      include: scope
     ignore:
       - dependency-name: "expo"
       - dependency-name: "expo-*"
@@ -31,6 +37,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
       minor-and-patch:
         update-types: [minor, patch]
